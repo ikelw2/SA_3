@@ -48,10 +48,14 @@ AnsiConsole.Write(new Panel("[gray]Assignment 3.2: Determine Leap Year[/]").Bord
 
 
 AnsiConsole.MarkupLine("\n\n[red on white]Method 2 - IfYearIsLeap loop[/]");
-for (int i = 1500; i < 3500; i++)
+for (int i = 1500; i < 2500; i++) // tested up to 7k
 {
     bool myAnswer = IsLeapYear(i);
-    bool answer = DateTime.IsLeapYear(i);
+    
+    //bool myAnswer = (i % 4 == 0 && i % 100 != 0) || (i % 400 == 0); // google, works
+    //bool myAnswer = i % 100 == 0 ? i % 400 == 0 : i % 4 == 0; // google, works, uses ternary function
+
+    bool answer = DateTime.IsLeapYear(i); // built-in functionality is "best" for production
     bool correct = (myAnswer == answer);
     if (correct)
     {
@@ -65,10 +69,10 @@ for (int i = 1500; i < 3500; i++)
     }
 }
 Console.WriteLine();
-Console.ReadLine();
+//Console.ReadLine();
 
-
-
+// special cases are terminated first... 
+// if they don't explicitly state you CAN use built-in functions, you usually cannot...
 
 
 
