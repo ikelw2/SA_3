@@ -3,4 +3,5 @@
     <File Path="Class1.cs" />
   </Folder>
   <Project Path="3_1/3_1.csproj" />
+  <Project Path="Assignment_3_2/Assignment_3_2.csproj" />
 </Solution>
