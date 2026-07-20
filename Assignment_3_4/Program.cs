@@ -9,7 +9,6 @@
 // 
 // Output: [0, 2, 0, 0, 9, 1, 1]
 //
-//
 //---------------------------------------------------------------------
 using Spectre.Console;
 using System;
@@ -21,117 +20,113 @@ AnsiConsole.Write(new Panel("[gray]Assignment 3.1: StringBuilder to return even 
 #endregion
 
 
+AnsiConsole.MarkupLine($"\n\n[red on white]Method 1:[/]");
 
 
 
+IntegerArraySearchAndUpdate iObj = new();
 
+while (true)
+{ 
+    iObj.ResetArray();
+    iObj.PrintArray();
+    if (iObj.ProcessChange())
+        Console.Beep(); // beep if modified integer array
+    iObj.PrintArray();
 
-// step 1 define an array of digits, to increase likelihood of 1,1, use digits 1-5 only
-int[] randomNumbers = new int[40];
-Random random = new Random();
-
-for (int i = 0; i < randomNumbers.Length; i++)
-{
-    randomNumbers[i] = random.Next(1, 6); // 1 is inclusive, 6 is exclusive
+    Console.Write("\nPress Q to quit or ENTER to test the function again.");
+    if (Console.ReadLine().Trim().Equals("q", StringComparison.OrdinalIgnoreCase) == true)
+    {
+        break;
+    }
+    Console.WriteLine("------------------------------------------------");
 }
 
 
 
-//Console.WriteLine( string.Join(", ", randomNumbers) );
-AnsiConsole.MarkupLine($"\n\n[red on white]Method 1:[/]");
-Console.WriteLine( string.Join(", ", randomNumbers) );
 
-int changedLocation = -1;
-if (randomNumbers.Length >= 2) {
-    int i = 0;
-    while (i + 1 < randomNumbers.Length)
+public class IntegerArraySearchAndUpdate
+{
+    //------------------------------------------------------------------
+    int[]? RandomNumbers { get; set; }
+    int? ChangedLocation { get; set; }
+    //------------------------------------------------------------------
+    const int MAXLENGTH = 30;
+    //------------------------------------------------------------------
+    public IntegerArraySearchAndUpdate()
     {
-        // //Console.Write($"testing randomNumbers[{i},{i + 1}]: {randomNumbers[i]},{randomNumbers[i + 1]}");
-        //string inspectingElements = $"{randomNumbers[i]}, {randomNumbers[i + 1]}";
-        //AnsiConsole.Markup($"testing randomNumbers[[{i},{i + 1}]]: "); // use double brackets to print single brackets in sceptre
-        if ( i+1 < randomNumbers.Length) // only proceed if the next element exists
+        RandomNumbers = new int[MAXLENGTH];
+        ChangedLocation = -1;
+    }
+    //------------------------------------------------------------------
+    public void ResetArray()
+    {
+        // reset value of bookmark
+        ChangedLocation = -1;
+        // reload array with random values
+        Random random = new Random();
+        for (int i = 0; i < RandomNumbers.Length; i++)
         {
-            if (1 == randomNumbers[i] && 1 == randomNumbers[i+1]) {
-                //AnsiConsole.Markup($"[green]{inspectingElements}[/]");
-                changedLocation = i;
-                randomNumbers[i] = 0;
-                randomNumbers[i+1] = 0;
-                //AnsiConsole.Markup(" ****"); 
-                Console.Beep();
-                break;
-            } 
-            else
+            RandomNumbers[i] = random.Next(1, 6); // 1 is inclusive, 6 is exclusive, so could be 1, 2, 3, 4, 5
+        }
+    }
+    //------------------------------------------------------------------
+    public void PrintArray()
+    {
+        Console.Write("["); // print opening brackets
+
+        if (ChangedLocation == -1) // if no changes
+        {
+            Console.Write(string.Join(", ", RandomNumbers)); // print all elements in white
+        }
+
+        else // if processing occurred (found and replaced 1,1 with 0,0)
+        {
+            for (int i = 0; i < RandomNumbers.Length; i++)
             {
-                //AnsiConsole.Markup($"[gray]{inspectingElements}[/]");
+                if (i == ChangedLocation || i == ChangedLocation + 1) // if element was changed
+                {
+                    AnsiConsole.Markup($"[green]{RandomNumbers[i].ToString()}[/]"); // print in green
+                }
+                else // if element remained unchanged
+                {
+                    Console.Write($"{RandomNumbers[i].ToString()}"); // print in white
+                }
+                if (i < RandomNumbers.Length - 1) // if not at end
+                {
+                    AnsiConsole.Markup(", "); // print comma 
+                }
             }
         }
-        i++;
-        //Console.WriteLine();
+        Console.WriteLine("]"); // print closing brackets
     }
-}
-else
-{
-    Console.WriteLine("Error: unable to process randomNumbers - it is less than 1 element long.");
-}
-////int[] outputNumbers = processDigitArray(randomNumbers);
-////Console.WriteLine($"\n\nOutput: {string.Join(", ", randomNumbers)}");
-//AnsiConsole.MarkupLine($"\n\nOutput: [green]{string.Join(", ", randomNumbers)}[/]"); //outputNumbers}[/]");
-
-if (changedLocation != -1)
-{
-    //print up to changedLocation in white, print 2 0s in green, then remainder in white
-    for (int i = 0; i < randomNumbers.Length; i++)
+    //------------------------------------------------------------------
+    public bool ProcessChange()
     {
-        // print element
-        if (i == changedLocation || i == changedLocation + 1)
+        ChangedLocation = -1;
+        if (RandomNumbers.Length < 2)
         {
-            AnsiConsole.Markup($"[green]{randomNumbers[i].ToString()}[/]");
+            Console.WriteLine("Error: unable to process - RandomNumbers is less than 2 elements long.");
+            return false;
         }
-        else
+        int i = 0;
+        while (i + 1 < RandomNumbers.Length)
         {
-            Console.Write($"{randomNumbers[i].ToString()}");
+            if (1 == RandomNumbers[i] && 1 == RandomNumbers[i + 1]) // found sequence 1,1
+            {
+                // save location
+                ChangedLocation = i;
+                // change 1,1 to 0,0
+                RandomNumbers[i] = 0;
+                RandomNumbers[i + 1] = 0;
+                return true;
+            }
+            i++;
         }
-        // print comma if not at the end
-        if (i < randomNumbers.Length - 1)
-        {
-            AnsiConsole.Markup(", ");
-        }
+        return false;
     }
-    Console.WriteLine();
+    //------------------------------------------------------------------
 }
-else
-{
-    Console.WriteLine("No 1,1 sequence found in randomNumbers.");
-}
-
-
-
-//int[] processDigitArray(int[] inputArray)
-//{
-//    int[] outputArray = new int[inputArray.Length];
-//}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -148,7 +143,4 @@ else
 // AnsiConsole.Clear();
 //
 #endregion
-
-
-
 
